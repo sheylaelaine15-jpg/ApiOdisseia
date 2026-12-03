@@ -1,0 +1,52 @@
+@host = http://localhost:5070
+
+### Listar todas
+GET {{host}}/api/partidas
+Accept: application/json
+
+### Listar com filtros
+GET {{host}}/api/partidas?idCampeonato=1&rodada=1&status=Agendada
+
+### Criar
+POST {{host}}/api/partidas
+Content-Type: application/json
+
+{
+  "idCampeonato": 1,
+  "idEquipe1": 1,
+  "idEquipe2": 2,
+  "rodada": 1,
+  "status": "Agendada",
+  "dataHora": "2026-12-10T16:00:00"
+}
+
+### Buscar por id
+GET {{host}}/api/partidas/1
+
+### Atualizar
+PUT {{host}}/api/partidas/1
+Content-Type: application/json
+
+{
+  "idCampeonato": 1,
+  "idEquipe1": 1,
+  "idEquipe2": 2,
+  "rodada": 1,
+  "status": "EmAndamento",
+  "dataHora": "2026-12-10T16:00:00"
+}
+
+### registrarResultado()
+PUT {{host}}/api/partidas/1/resultado
+Content-Type: application/json
+
+{
+  "placarEquipe1": 2,
+  "placarEquipe2": 1
+}
+
+### definirVencedor()
+GET {{host}}/api/partidas/1/vencedor
+
+### Excluir
+DELETE {{host}}/api/partidas/1
